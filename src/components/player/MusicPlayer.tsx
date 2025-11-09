@@ -19,19 +19,35 @@ import { IconButton } from '@/components/ui/IconButton';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { Track } from '@/types';
 import { formatDuration } from '@/utils/formatters';
+import { LAYOUT, PLAYER_CONFIG } from '@/config/constants';
 
 interface MusicPlayerProps {
   track: Track;
 }
 
+/**
+ * MusicPlayer Component
+ * 
+ * Fixed bottom music player with:
+ * - Currently playing track info
+ * - Playback controls (play/pause, skip, shuffle, repeat)
+ * - Progress bar with time display
+ * - Volume control
+ * - Like button and playlist button
+ * 
+ * Uses LAYOUT and PLAYER_CONFIG constants
+ */
 const MusicPlayer: React.FC<MusicPlayerProps> = ({ track }) => {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [currentTime, setCurrentTime] = useState(28); // 00:28 as shown in the image
-  const [volume, setVolume] = useState(70);
+  const [currentTime, setCurrentTime] = useState<number>(PLAYER_CONFIG.initialProgress);
+  const [volume, setVolume] = useState<number>(PLAYER_CONFIG.defaultVolume);
   const [isLiked, setIsLiked] = useState(false);
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 h-24 bg-dark-500 border-t border-dark-300 z-50">
+    <div 
+      className="fixed bottom-0 left-0 right-0 bg-dark-500 border-t border-dark-300 z-50"
+      style={{ height: `${LAYOUT.PLAYER_HEIGHT}px` }}
+    >
       <div className="h-full px-6 flex items-center justify-between">
         {/* Left: Currently Playing Track Info */}
         <div className="flex items-center space-x-4 w-80">

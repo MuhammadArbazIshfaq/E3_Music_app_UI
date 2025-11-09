@@ -9,27 +9,47 @@ import PopularSection from '@/components/sections/PopularSection';
 import RightSidebar from '@/components/sections/RightSidebar';
 import MusicPlayer from '@/components/player/MusicPlayer';
 import { mockArtist, mockTourDates, mockTracks, mockCuratedAlbum } from '@/data/mockData';
+import { LAYOUT } from '@/config/constants';
 
+/**
+ * Home Page Component
+ * 
+ * Main landing page displaying:
+ * - Artist hero section
+ * - Tour dates
+ * - Popular tracks
+ * - Curated album (right sidebar)
+ * - Music player (bottom)
+ * 
+ * Layout uses constants for consistent spacing
+ */
 export default function Home() {
   return (
     <div className="min-h-screen bg-dark-500">
-      {/* Sidebar */}
+      {/* Left Sidebar Navigation */}
       <Sidebar />
 
-      {/* Top Bar */}
+      {/* Top Navigation Bar */}
       <TopBar />
 
-      {/* Main Content */}
-      <main className="ml-64 mr-80 mt-20 pb-32">
+      {/* Main Content Area */}
+      <main 
+        style={{
+          marginLeft: `${LAYOUT.SIDEBAR_WIDTH}px`,
+          marginRight: `${LAYOUT.RIGHT_SIDEBAR_WIDTH}px`,
+          marginTop: `${LAYOUT.TOP_BAR_HEIGHT}px`,
+          paddingBottom: `${LAYOUT.PLAYER_HEIGHT}px`,
+        }}
+      >
         <HeroSection artist={mockArtist} />
         <TourDatesSection tourDates={mockTourDates} />
         <PopularSection tracks={mockTracks} />
       </main>
 
-      {/* Right Sidebar */}
+      {/* Right Sidebar - Curated Album */}
       <RightSidebar album={mockCuratedAlbum} />
 
-      {/* Music Player */}
+      {/* Bottom Music Player */}
       <MusicPlayer track={mockTracks[0]} />
     </div>
   );

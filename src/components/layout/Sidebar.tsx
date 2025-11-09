@@ -2,41 +2,56 @@
 'use client';
 
 import React from 'react';
-import { Home, Compass, Music, Disc, Mic, Radio, Heart, Library, Podcast } from 'lucide-react';
+import { Compass, Music, Disc, Mic, Radio, Heart, Library, Podcast, LogOut } from 'lucide-react';
+import { APP_CONFIG, ROUTES, NAV_ITEMS, LAYOUT } from '@/config/constants';
 
+/**
+ * Sidebar Component
+ * 
+ * Left navigation sidebar with:
+ * - App logo
+ * - Main navigation items
+ * - My Music section
+ * - Log out button
+ * 
+ * Uses constants for routes and layout dimensions
+ */
 const Sidebar: React.FC = () => {
-  const mainNavItems = [
-    { icon: Library, label: 'Library', path: '/library' },
-    { icon: Compass, label: 'Browse', path: '/browse', active: true },
-    { icon: Music, label: 'Songs', path: '/songs' },
-    { icon: Disc, label: 'Albums', path: '/albums' },
-    { icon: Mic, label: 'Artists', path: '/artists' },
-    { icon: Radio, label: 'Radio', path: '/radio' },
-  ];
-
-  const myMusicItems = [
-    { icon: Music, label: 'Tracks', path: '/my-music/tracks' },
-    { icon: Heart, label: 'Favorite', path: '/my-music/favorite' },
-    { icon: Podcast, label: 'Podcast', path: '/my-music/podcast' },
-  ];
+  // Icon mapping for navigation items
+  const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
+    library: Library,
+    browse: Compass,
+    music: Music,
+    disc: Disc,
+    mic: Mic,
+    radio: Radio,
+    heart: Heart,
+  };
 
   return (
-    <aside className="w-64 bg-dark-400 h-screen fixed left-0 top-0 flex flex-col border-r border-dark-300">
+    <aside 
+      className="bg-dark-400 h-screen fixed left-0 top-0 flex flex-col border-r border-dark-300"
+      style={{ width: `${LAYOUT.SIDEBAR_WIDTH}px` }}
+    >
       {/* Logo */}
       <div className="px-6 py-6">
-        <h1 className="text-2xl font-bold text-primary italic">YOUR WAVE</h1>
+        <h1 className="text-2xl font-bold text-primary italic">
+          {APP_CONFIG.name.toUpperCase()}
+        </h1>
       </div>
 
       {/* Main Navigation */}
       <nav className="flex-1 px-4">
         <div className="space-y-1">
-          {mainNavItems.map((item) => {
-            const Icon = item.icon;
+          {NAV_ITEMS.main.map((item) => {
+            const Icon = iconMap[item.icon] || Music;
+            const isActive = item.path === ROUTES.browse; // Active state logic
+            
             return (
               <button
-                key={item.path}
+                key={item.id}
                 className={`w-full flex items-center space-x-3 px-4 py-3 rounded-lg transition-colors ${
-                  item.active
+                  isActive
                     ? 'bg-primary text-dark-500 font-medium'
                     : 'text-gray-400 hover:text-white hover:bg-dark-300'
                 }`}
@@ -52,11 +67,12 @@ const Sidebar: React.FC = () => {
         <div className="mt-8">
           <h3 className="px-4 text-sm font-semibold text-gray-500 mb-3">My music</h3>
           <div className="space-y-1">
-            {myMusicItems.map((item) => {
-              const Icon = item.icon;
+            {NAV_ITEMS.myMusic.map((item) => {
+              const Icon = item.icon === 'music' ? Music : item.icon === 'heart' ? Heart : Podcast;
+              
               return (
                 <button
-                  key={item.path}
+                  key={item.id}
                   className="w-full flex items-center space-x-3 px-4 py-3 rounded-lg text-gray-400 hover:text-white hover:bg-dark-300 transition-colors"
                 >
                   <Icon className="w-5 h-5" />
@@ -71,9 +87,7 @@ const Sidebar: React.FC = () => {
       {/* Log out */}
       <div className="px-4 py-6">
         <button className="w-full flex items-center space-x-3 px-4 py-3 text-gray-400 hover:text-white transition-colors">
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
-          </svg>
+          <LogOut className="w-5 h-5" />
           <span>Log out</span>
         </button>
       </div>

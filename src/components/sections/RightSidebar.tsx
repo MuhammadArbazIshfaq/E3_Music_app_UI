@@ -6,14 +6,29 @@ import Image from 'next/image';
 import { Album } from '@/types';
 import { formatDuration } from '@/utils/formatters';
 import { Play } from 'lucide-react';
+import { LAYOUT } from '@/config/constants';
 
 interface RightSidebarProps {
   album: Album;
 }
 
+/**
+ * RightSidebar Component
+ * 
+ * Displays currently selected album with:
+ * - Album cover art
+ * - Album metadata
+ * - Like counter and track count
+ * - Full track listing with thumbnails
+ * 
+ * Uses LAYOUT constants for width
+ */
 const RightSidebar: React.FC<RightSidebarProps> = ({ album }) => {
   return (
-    <aside className="w-80 bg-dark-400 h-screen fixed right-0 top-0 border-l border-dark-300 overflow-y-auto">
+    <aside 
+      className="bg-dark-400 h-screen fixed right-0 top-0 border-l border-dark-300 overflow-y-auto"
+      style={{ width: `${LAYOUT.RIGHT_SIDEBAR_WIDTH}px` }}
+    >
       <div className="p-6">
         {/* Album Cover */}
         <div className="relative w-full aspect-square rounded-lg overflow-hidden mb-4">

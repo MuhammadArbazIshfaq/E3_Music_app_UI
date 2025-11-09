@@ -6,10 +6,30 @@ import { SearchBar } from '@/components/ui/SearchBar';
 import { Avatar } from '@/components/ui/Avatar';
 import { Bell, Grid, Instagram, Menu } from 'lucide-react';
 import { IconButton } from '@/components/ui/IconButton';
+import { LAYOUT } from '@/config/constants';
 
+/**
+ * TopBar Component
+ * 
+ * Fixed header bar containing:
+ * - Breadcrumb navigation
+ * - Search bar
+ * - Action icons (grid, menu, social)
+ * - Notifications
+ * - User profile
+ * 
+ * Uses LAYOUT constants for height and positioning
+ */
 const TopBar: React.FC = () => {
   return (
-    <header className="h-20 bg-dark-400 border-b border-dark-300 fixed top-0 right-0 left-64 z-40">
+    <header 
+      className="bg-dark-400 border-b border-dark-300 fixed top-0 z-40"
+      style={{ 
+        height: `${LAYOUT.TOP_BAR_HEIGHT}px`,
+        left: `${LAYOUT.SIDEBAR_WIDTH}px`,
+        right: `${LAYOUT.RIGHT_SIDEBAR_WIDTH}px`
+      }}
+    >
       <div className="h-full px-8 flex items-center justify-between">
         {/* Left: Breadcrumb Navigation */}
         <div className="flex items-center space-x-4 text-sm">

@@ -1,22 +1,35 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { fontClassName } from "@/config/fonts";
+import { baseMetadata } from "@/config/metadata";
+import { HtmlShell } from "@/components/layout/HtmlShell";
+import { AppLayout } from "@/components/layout/AppLayout";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+// Export metadata from centralized configuration
+export const metadata: Metadata = baseMetadata;
 
-export const metadata: Metadata = {
-  title: "Your Wave - Music Streaming",
-  description: "Stream your favorite music with Your Wave",
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
+interface RootLayoutProps {
   children: React.ReactNode;
-}>) {
+}
+
+/**
+ * Root Layout for the Application
+ * 
+ * This is the main layout file required by Next.js App Router.
+ * It delegates most logic to separate components for better maintainability.
+ * 
+ * Structure:
+ * - HtmlShell: Handles <html> and <body> tags with font configuration
+ * - AppLayout: Handles providers and base layout structure
+ * 
+ * @param children - Page content
+ */
+export default function RootLayout({ children }: RootLayoutProps) {
   return (
-    <html lang="en">
-      <body className={inter.variable}>{children}</body>
-    </html>
+    <HtmlShell fontClassName={fontClassName}>
+      <AppLayout>
+        {children}
+      </AppLayout>
+    </HtmlShell>
   );
 }
