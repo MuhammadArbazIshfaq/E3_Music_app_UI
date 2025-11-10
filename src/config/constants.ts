@@ -21,11 +21,41 @@ export const APP_CONFIG = {
 // ============================================================================
 
 export const LAYOUT = {
+  // Desktop
   SIDEBAR_WIDTH: 256, // was w-64 in Tailwind
   RIGHT_SIDEBAR_WIDTH: 320, // was w-80 in Tailwind
   TOP_BAR_HEIGHT: 80, // was h-20 in Tailwind
   PLAYER_HEIGHT: 96, // was h-24 in Tailwind
   MAIN_CONTENT_PADDING_BOTTOM: 128, // was pb-32 in Tailwind
+  
+  // Tablet
+  SIDEBAR_WIDTH_TABLET: 200,
+  TOP_BAR_HEIGHT_TABLET: 64,
+  PLAYER_HEIGHT_TABLET: 80,
+  
+  // Mobile
+  TOP_BAR_HEIGHT_MOBILE: 56,
+  PLAYER_HEIGHT_MOBILE: 72,
+} as const;
+
+// ============================================================================
+// RESPONSIVE BREAKPOINTS (matches Tailwind defaults)
+// ============================================================================
+
+export const BREAKPOINTS = {
+  sm: '640px',   // Mobile landscape / Small tablets
+  md: '768px',   // Tablets
+  lg: '1024px',  // Desktop / Laptop
+  xl: '1280px',  // Large desktop
+  '2xl': '1536px', // Extra large desktop
+} as const;
+
+export const BREAKPOINTS_NUM = {
+  sm: 640,
+  md: 768,
+  lg: 1024,
+  xl: 1280,
+  '2xl': 1536,
 } as const;
 
 // ============================================================================
@@ -277,18 +307,6 @@ export const VALIDATION = {
     minLength: 1,
     maxLength: 100,
   },
-} as const;
-
-// ============================================================================
-// BREAKPOINTS (matches Tailwind)
-// ============================================================================
-
-export const BREAKPOINTS = {
-  sm: '640px',
-  md: '768px',
-  lg: '1024px',
-  xl: '1280px',
-  '2xl': '1536px',
 } as const;
 
 // ============================================================================

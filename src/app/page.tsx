@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import Sidebar from '@/components/layout/Sidebar';
 import TopBar from '@/components/layout/TopBar';
 import HeroSection from '@/components/sections/HeroSection';
@@ -14,30 +14,30 @@ import { LAYOUT } from '@/config/constants';
 /**
  * Home Page Component
  * 
- * Main landing page displaying:
+ * Responsive main landing page displaying:
  * - Artist hero section
  * - Tour dates
  * - Popular tracks
- * - Curated album (right sidebar)
+ * - Curated album (right sidebar - desktop only)
  * - Music player (bottom)
  * 
- * Layout uses constants for consistent spacing
+ * Layout adapts to mobile, tablet, and desktop screens
  */
 export default function Home() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-dark-500">
       {/* Left Sidebar Navigation */}
-      <Sidebar />
+      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       {/* Top Navigation Bar */}
-      <TopBar />
+      <TopBar onMenuClick={() => setIsSidebarOpen(true)} />
 
-      {/* Main Content Area */}
+      {/* Main Content Area - Responsive spacing */}
       <main 
+        className="pt-20 pb-24 px-4 md:px-6 lg:pl-64 xl:pr-80 lg:pt-20 md:pt-32"
         style={{
-          marginLeft: `${LAYOUT.SIDEBAR_WIDTH}px`,
-          marginRight: `${LAYOUT.RIGHT_SIDEBAR_WIDTH}px`,
-          marginTop: `${LAYOUT.TOP_BAR_HEIGHT}px`,
           paddingBottom: `${LAYOUT.PLAYER_HEIGHT}px`,
         }}
       >
@@ -46,8 +46,10 @@ export default function Home() {
         <PopularSection tracks={mockTracks} />
       </main>
 
-      {/* Right Sidebar - Curated Album */}
-      <RightSidebar album={mockCuratedAlbum} />
+      {/* Right Sidebar - Desktop Only */}
+      <div className="hidden xl:block">
+        <RightSidebar album={mockCuratedAlbum} />
+      </div>
 
       {/* Bottom Music Player */}
       <MusicPlayer track={mockTracks[0]} />
