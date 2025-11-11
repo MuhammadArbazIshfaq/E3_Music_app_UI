@@ -25,16 +25,7 @@ interface MusicPlayerProps {
   track: Track;
 }
 
-/**
- * MusicPlayer Component
- * 
- * Responsive fixed bottom music player:
- * - Desktop: Full controls with volume, shuffle, repeat
- * - Tablet: Simplified layout
- * - Mobile: Essential controls only (play/pause, skip)
- * 
- * Uses LAYOUT and PLAYER_CONFIG constants
- */
+
 const MusicPlayer: React.FC<MusicPlayerProps> = ({ track }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState<number>(PLAYER_CONFIG.initialProgress);

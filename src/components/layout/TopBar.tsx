@@ -8,16 +8,7 @@ import { Bell, Grid, Instagram, Menu as MenuIcon } from 'lucide-react';
 import { IconButton } from '@/components/ui/IconButton';
 import { LAYOUT } from '@/config/constants';
 
-/**
- * TopBar Component
- * 
- * Responsive fixed header bar:
- * - Desktop: Full features with search, icons, and profile
- * - Tablet: Simplified layout
- * - Mobile: Hamburger menu, minimal controls
- * 
- * Uses LAYOUT constants for height and positioning
- */
+
 
 interface TopBarProps {
   onMenuClick?: () => void;

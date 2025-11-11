@@ -1,4 +1,3 @@
-// src/components/layout/HtmlShell.tsx
 import React from 'react';
 
 interface HtmlShellProps {
@@ -7,16 +6,6 @@ interface HtmlShellProps {
   fontClassName?: string;
 }
 
-/**
- * HtmlShell Component
- * 
- * Wraps the entire application with HTML and Body tags.
- * Handles font loading, language, and any global attributes.
- * 
- * @param children - Child components to render
- * @param lang - Language code (default: 'en')
- * @param fontClassName - Font CSS variable class
- */
 export const HtmlShell: React.FC<HtmlShellProps> = ({
   children,
   lang = 'en',

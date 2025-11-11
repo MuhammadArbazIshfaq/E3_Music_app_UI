@@ -1,10 +1,7 @@
 // src/config/metadata.ts
 import type { Metadata } from "next";
 
-/**
- * Base metadata configuration for the application
- * Includes SEO optimization, Open Graph, and Twitter Card data
- */
+
 export const baseMetadata: Metadata = {
   title: {
     default: "Your Wave - Music Streaming",
@@ -80,13 +77,7 @@ export const baseMetadata: Metadata = {
   category: "entertainment",
 };
 
-/**
- * Generate page-specific metadata
- * @param title - Page title
- * @param description - Page description (optional)
- * @param image - Custom OG image URL (optional)
- * @returns Metadata object for the page
- */
+
 export const generatePageMetadata = (
   title: string,
   description?: string,
@@ -110,13 +101,7 @@ export const generatePageMetadata = (
   };
 };
 
-/**
- * Generate artist page metadata
- * @param artistName - Name of the artist
- * @param artistImage - Artist image URL
- * @param monthlyListeners - Number of monthly listeners
- * @returns Metadata object for artist page
- */
+
 export const generateArtistMetadata = (
   artistName: string,
   artistImage?: string,
@@ -129,13 +114,7 @@ export const generateArtistMetadata = (
   return generatePageMetadata(artistName, description, artistImage);
 };
 
-/**
- * Generate album page metadata
- * @param albumTitle - Title of the album
- * @param artistName - Name of the artist
- * @param albumImage - Album cover image URL
- * @returns Metadata object for album page
- */
+
 export const generateAlbumMetadata = (
   albumTitle: string,
   artistName: string,

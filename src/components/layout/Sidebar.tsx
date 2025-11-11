@@ -5,16 +5,7 @@ import React, { useState, useEffect } from 'react';
 import { Compass, Music, Disc, Mic, Radio, Heart, Library, Podcast, LogOut, X } from 'lucide-react';
 import { APP_CONFIG, ROUTES, NAV_ITEMS, LAYOUT } from '@/config/constants';
 
-/**
- * Sidebar Component
- * 
- * Responsive left navigation sidebar:
- * - Desktop: Always visible, fixed position
- * - Tablet: Narrower width
- * - Mobile: Hidden by default, shows as drawer when opened
- * 
- * Uses constants for routes and layout dimensions
- */
+
 
 interface SidebarProps {
   isOpen?: boolean;

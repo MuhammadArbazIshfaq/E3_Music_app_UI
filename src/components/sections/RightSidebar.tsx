@@ -12,17 +12,7 @@ interface RightSidebarProps {
   album: Album;
 }
 
-/**
- * RightSidebar Component
- * 
- * Displays currently selected album with:
- * - Album cover art
- * - Album metadata
- * - Like counter and track count
- * - Full track listing with thumbnails
- * 
- * Uses LAYOUT constants for width
- */
+
 const RightSidebar: React.FC<RightSidebarProps> = ({ album }) => {
   return (
     <aside 
