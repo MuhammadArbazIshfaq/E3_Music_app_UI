@@ -346,14 +346,6 @@ For production deployment, implement:
 - **Visual regression:** Percy or Chromatic
 - **Performance:** Lighthouse CI
 
-## � Documentation
-
-This project includes comprehensive documentation:
-
-- **[API_SCHEMA.md](./API_SCHEMA.md)** - Complete backend schema with PostgreSQL tables, API endpoints, WebSocket events, security, and caching strategies
-- **[REFACTORING_GUIDE.md](./REFACTORING_GUIDE.md)** - Code organization and refactoring documentation
-- **[RESPONSIVE_DESIGN.md](./RESPONSIVE_DESIGN.md)** - Responsive design implementation guide
-- **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Deployment strategies and infrastructure setup
 
 ## �📄 License
 
